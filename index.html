@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SSM RoadLinez</title>
+<style>
+  /* Reset & base */
+  * { margin:0; padding:0; box-sizing:border-box; font-family:"Poppins", sans-serif; }
+  html, body { width:100%; overflow-x:hidden; }
+
+  body {
+    background: url('./a\ \(1\).png') no-repeat center center/cover;
+    color: #fff;
+  }
+
+  /* Navbar */
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 15px 5%; background: rgba(0,0,0,0.7); position: sticky; top:0; z-index:10;
+  }
+  .logo {
+    font-size: 2rem; font-weight:700;
+    background: linear-gradient(270deg, red, blue, green, rgb(255, 255, 255), orange);
+    background-size: 1000% 1000%; -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    animation: rgbText 10s linear infinite;
+  }
+  @keyframes rgbText {
+    0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%}
+  }
+
+  .nav-links { display:flex; gap:15px; list-style:none; flex-wrap:wrap; }
+  .nav-links li a { text-decoration:none; color:#fff; font-weight:500; transition:0.3s; }
+  .nav-links li a:hover { color:#ffd700; }
+
+  .hamburger { display:none; flex-direction:column; cursor:pointer; gap:5px; }
+  .hamburger span { width:25px; height:3px; background:#fff; border-radius:2px; transition:0.3s; }
+
+  @media(max-width:768px){
+    .nav-links{
+      position:absolute; top:70px; right:0; flex-direction:column;
+      background:rgba(0,0,0,0.9); width:60vw; transform:translateX(100%);
+      padding:20px; transition:0.3s;
+    }
+    .nav-links.active{transform:translateX(0);}
+    .hamburger{display:flex;}
+  }
+
+  /* Hero */
+  .hero{
+    display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;
+    height:80vh; padding:20px; background:rgba(0,0,0,0.5);
+  }
+  .hero h1{font-size:2.5rem; margin-bottom:15px;}
+  .hero p{font-size:1rem; margin-bottom:20px; max-width:90%;}
+  .hero button{
+    padding:12px 25px; border:none; border-radius:25px;
+    background:#ffd700; color:#000; font-weight:bold; cursor:pointer; transition:0.3s;
+  }
+  .hero button:hover{background:#fff;}
+
+  /* Sections */
+  section{padding:50px 5%; border-radius:15px; background:rgba(0,0,0,0.6); margin-bottom:30px;}
+  section h2{text-align:center; margin-bottom:30px; font-size:2rem;}
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+    gap:20px;
+  }
+
+  .card{
+    position:relative; border-radius:15px; padding:15px; text-align:center;
+    overflow:hidden; background:rgba(255,255,255,0.05); transition:0.3s;
+  }
+  .card::before{
+    content:""; position:absolute; inset:-2px; border-radius:15px; padding:2px;
+    background:linear-gradient(270deg, red, blue, green, purple, orange);
+    background-size:1000% 1000%;
+    animation: rgbBorder 8s linear infinite;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); 
+    -webkit-mask-composite: xor; mask-composite: exclude; z-index:0;
+  }
+  @keyframes rgbBorder{0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%}}
+  .card img{width:100%; border-radius:10px; margin-bottom:10px; position:relative; z-index:1;}
+  .card h3, .card p{position:relative; z-index:1;}
+
+  /* Download Button */
+  .download-btn{
+    padding:12px 25px; font-size:1rem; border:none; border-radius:25px;
+    cursor:pointer; background:linear-gradient(90deg, red, blue, green, purple, orange);
+    background-size:300% 300%; color:#fff; font-weight:bold; animation:rgbBtn 6s linear infinite;
+    display:inline-block; margin-top:15px;
+  }
+  .download-btn:hover{opacity:0.9;}
+  @keyframes rgbBtn{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+  /* Footer */
+  footer{text-align:center; padding:15px; background:rgba(0,0,0,0.8);}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <div class="logo">SSM RoadLinez</div>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#livery">Livery Download</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- Hero -->
+<div class="hero">
+  <h1>Welcome to SSM RoadLinez</h1>
+  <p>Premium bus services & custom Bus Simulator Indonesia liveries.</p>
+   <a href="https://www.instagram.com/ssm_roadlinez?igsh=MXgxbzZ0Nzdxc2xsNQ==" download>
+    <button class="download-btn">VISIT NOW</button>
+  </a>
+</div>
+
+<!-- Services Section -->
+<section id="services">
+  <h2>Our BUSES</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="./a (1).png" alt="Bus Service">
+      <h3>Luxury Bus Service</h3>
+      <p>Comfortable and safe travels with our premium fleet.</p>
+    </div>
+    <div class="card">
+      <img src="./a (5).png" alt="Tour Package">
+      <h3>Tour Packages</h3>
+      <p>Affordable and exciting travel experiences across India.</p>
+    </div>
+    <div class="card">
+      <img src="./a (7).png" alt="Bus Customization">
+      <h3>SPECIAL</h3>
+      <p>we will never go down </p>
+    </div>
+  </div>
+</section>
+
+<!-- Livery Download Section -->
+<section id="livery" class ="card">
+  <h2>Livery Download</h2>
+      <img src="./a (1).png" alt="Bus Customization" >
+  <a href="#" download>
+    <button class="download-btn">Download Now</button>
+  </a>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+  <h2>Contact Us</h2>
+  <p style="text-align:center;">Email: ssmroadlinez@gmail.com | Phone: +91 000000000</p>
+</section>
+
+<!-- Footer -->
+<footer>&copy; 2025 SSM RoadLinez. All rights reserved.</footer>
+
+<script>
+function toggleMenu(){document.querySelector('.nav-links').classList.toggle('active');}
+</script>
+</body>
+</html>
